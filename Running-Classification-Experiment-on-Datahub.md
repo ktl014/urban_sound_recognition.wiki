@@ -13,7 +13,7 @@ git clone https://github.com/ktl014/urban_sound_recognition.git
 Copy dataset to the server
 Below is an example of me copying my UrbanSound8K dataset to `urban_sound_recognition/dataset` on the remote server.
 ```
-scp -r dataset/UrbanSound8K ktl014@ieng6.ucsd.edu:urban_sound_recognition/dataset
+scp -r dataset/UrbanSound8K ktl014@dsmlp-login.ucsd.edu:urban_sound_recognition/dataset
 ```
 
 Running a classification experiment
