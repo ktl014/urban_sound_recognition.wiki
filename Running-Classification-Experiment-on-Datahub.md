@@ -25,23 +25,20 @@ python prepare_db.py --root_dir /Users/ktl014/PycharmProjects/urban_sound_recogn
 This will save a `fold4_features.npy` and `fold4_labels.npy` to your `urban_sound_recognition/data/folds`.
 Right now the script is only capable of saving 1 fold for each dataset and can't combine them.
 
+Available through my [googledrive](https://drive.google.com/open?id=1oFsnZm_P_0yjjCqbud_kSqqxJHAFzirG) is a preprocessed fold1 with only 200 file samples for quick development.
+Its fold is 0 to indicate the quick_dev. You can't create this through your files, unless you're able to breakpoint right before the save and initialize the fold_id to 0.
+
 # Running a classification experiment
-Run `python data/data_lodder.py` to generate preprocessed folds and set how you'd like it.
-In the example, we are generating a fold1 dataset that will be saved to `data/folds/fold<ID>_features.npy`
-```
-# Initialize parameters
-batch_size = 1
-fold = [1]
-
-# Initialize dataloader
-loader = get_dataloader(fold=fold, batch_size=batch_size, save=True)
-```
-
 Run `python training_lstm.py` to train and test the classifier. Below is a breakdown of the arguments:
+- **-e**, **--epochs**: epochs (default: 20)
+- **--train_fold**: Training Fold (default: 0)
+- **--test_fold**: Testing Fold (default: 0)
+- **--useGPU_f**: Flag to use GPU (STORE_FALSE)(default: True)
+- **--batchSize**: batch size (default: 1)
+- **--net**: net model(default:VGG)
 
-In addition, we have a realistic example, where the moutain wil be taking place
 ```
-python training_lstm.py -e 1 --useGPU_f --batchSize 1
+python training_lstm.py -e 1 --train_fold 1 --test_fold 3 --useGPU_f --batchSize 1
 ```
 
 
