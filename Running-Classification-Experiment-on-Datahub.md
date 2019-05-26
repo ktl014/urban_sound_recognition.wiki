@@ -10,6 +10,11 @@ Clone the Github Repo onto the server
 git clone https://github.com/ktl014/urban_sound_recognition.git
 ```
 
+# Virtual Env Set Up
+```
+pip install --user librosa
+```
+
 Copy dataset to the server
 Below is an example of me copying my UrbanSound8K dataset to `urban_sound_recognition/dataset` on the remote server.
 ```
@@ -27,6 +32,11 @@ Right now the script is only capable of saving 1 fold for each dataset and can't
 
 Available through my [googledrive](https://drive.google.com/open?id=1oFsnZm_P_0yjjCqbud_kSqqxJHAFzirG) is a preprocessed fold1 with only 200 file samples for quick development.
 Its fold is 0 to indicate the quick_dev. You can't create this through your files, unless you're able to breakpoint right before the save and initialize the fold_id to 0.
+
+## Testing the dataset if it loads properly
+```
+python data_loader.py
+```
 
 # Running a classification experiment
 Run `python training_lstm.py` to train and test the classifier. Below is a breakdown of the arguments:
